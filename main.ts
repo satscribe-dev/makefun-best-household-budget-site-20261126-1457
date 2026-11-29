@@ -25,11 +25,24 @@ const caps: DossierCaps = {
 };
 
 mkdirSync(out, { recursive: true });
+// Fail fast with a plain message when the entrypoint page is missing,
+// instead of copying everything and then failing inside the dossier step.
+if (!existsSync(join(here, 'app', 'index.html'))) {
+  console.error('main.ts: app/index.html is missing — nothing to hand in.');
+  process.exitCode = 1;
+  process.exit(1);
+}
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 }
+// Report what actually landed, so a partial copy is visible at a glance.
+const appFiles = readdirSync(join(out, 'app')).filter((n) => !n.startsWith('.'));
+const shotFiles = existsSync(join(out, 'screenshots'))
+  ? readdirSync(join(out, 'screenshots')).filter((n) => !n.startsWith('.'))
+  : [];
+console.log(`main.ts: copied ${appFiles.length} app files, ${shotFiles.length} screenshots`);
 
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));

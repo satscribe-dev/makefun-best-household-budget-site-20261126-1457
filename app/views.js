@@ -86,7 +86,7 @@ export function viewDashboard(data) {
   </section>
   <section class="grid-2">
     <div class="card"><h2>Budgets to watch</h2>${topBudgets.map((c) => `<div class="budget-line"><div class="budget-head"><span><span class="dot" style="background:${c.color}"></span>${c.name}</span><strong>${money0(c.spent)} / ${money0(c.limit)}</strong></div>${budgetBar(c.spent, c.limit)}</div>`).join('')}<p><a class="link" href="#/budgets">See all budgets →</a></p></div>
-    <div class="card"><h2>Recent activity</h2><table class="tx-table"><tbody>${recent.map((t) => txRow(t, data)).join('')}</tbody></table><p><a class="link" href="#/transactions">All transactions →</a></p></div>
+    <div class="card"><h2>Recent activity</h2><div class="table-scroll"><table class="tx-table"><tbody>${recent.map((t) => txRow(t, data)).join('')}</tbody></table></div><p><a class="link" href="#/transactions">All transactions →</a></p></div>
   </section>`;
 }
 
@@ -104,8 +104,8 @@ export function viewTransactions(data) {
     <label>Member <select data-filter="member"><option value="all">Everyone</option>${data.members.map((m) => `<option value="${m.id}" ${filters.member === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
     <label>Search <input type="search" data-filter="q" placeholder="Search notes…" value="${esc(filters.q)}"></label>
   </div>
-  <table class="tx-table"><thead><tr><th>Date</th><th>Category</th><th>What</th><th>Who</th><th class="num">Amount</th><th></th></tr></thead>
-  <tbody>${list.length ? list.map((x) => txRow(x, data)).join('') : '<tr><td colspan="6" class="empty">No transactions match these filters.</td></tr>'}</tbody></table></section>`;
+  <div class="table-scroll"><table class="tx-table"><thead><tr><th>Date</th><th>Category</th><th>What</th><th>Who</th><th class="num">Amount</th><th></th></tr></thead>
+  <tbody>${list.length ? list.map((x) => txRow(x, data)).join('') : '<tr><td colspan="6" class="empty">No transactions match these filters.</td></tr>'}</tbody></table></div></section>`;
 }
 
 export function viewBudgets(data) {
